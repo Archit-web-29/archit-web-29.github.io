@@ -286,6 +286,18 @@
       .toggle, nav.toc, .skip { display: none; }
       body { font-size: 11pt; }
     }
+    #photos-videos .gallery {
+      display: grid; gap: 1.1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      margin: 1rem 0;
+    }
+    #photos-videos .gallery:empty { display: none; }
+    #photos-videos figure { margin: 0; min-width: 0; }
+    #photos-videos img, #photos-videos video {
+      display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
+      border: 1px solid var(--rule); box-sizing: border-box;
+    }
+    #photos-videos figcaption { margin-top: .4rem; font-size: .92em; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -338,6 +350,7 @@
         <li><span class="n">4</span><a href="#kaggle">Kaggle competitions</a></li>
         <li><span class="n">5</span><a href="#sports">Sports achievements</a></li>
         <li><span class="n">6</span><a href="#other">Other achievements</a></li>
+        <li><span class="n" aria-hidden="true"></span><a href="#photos-videos">Photos and Videos</a></li>
         <li><span class="n">7</span><a href="#contact">Contact</a></li>
       </ol>
     </nav>
@@ -544,6 +557,20 @@
         </ul>
       </section>
 
+      <section id="photos-videos" aria-labelledby="h-photos-videos">
+        <h2 id="h-photos-videos">Photos and Videos</h2>
+        <h3>Project demos</h3>
+        <div class="gallery" id="project-media"></div>
+        <p class="note" id="project-empty">No photos or videos yet. Try <a href="https://errol-ai.lovable.app" target="_blank" rel="noopener">Errol AI</a> or explore <a href="ismun-barcodes.html">how I built the ISMUN barcode system</a>.</p>
+
+        <h3>Achievement records</h3>
+        <div class="gallery" id="achievement-media"></div>
+        <ul class="items">
+          <li><a href="https://www.learnwithleaders.com/competitions/harvard-undergraduate-science-olympiad-india/images/Result%20%20-%20Top%20100%20India%20Results%20-%20Round%201%20HUSO%20Exam%202025%20-26.pdf" target="_blank" rel="noopener">HUSO Round 1 results (PDF)</a> &middot; Junior division, 2025–26 &middot; All India Rank 15</li>
+          <li><a href="research.html">Research summaries and preprints</a> &middot; Two papers on AI reasoning and uncertainty</li>
+        </ul>
+      </section>
+
       <section id="contact" aria-labelledby="h-contact">
         <h2 id="h-contact"><span class="n">7</span>Contact</h2>
         <dl class="contact">
@@ -617,6 +644,54 @@
         }
       });
 
+      // Add project- or achievement- files to media/. The filename becomes the caption.
+      function showMedia(paths) {
+        paths.forEach(function (path) {
+          var parts = /^\/media\/(project|achievement)[-_ ]+([^/]+)\.(jpg|jpeg|png|webp|avif|mp4|webm|pdf)$/i.exec(path);
+          if (!parts) return;
+          var group = parts[1].toLowerCase();
+          var title = parts[2].replace(/[-_]+/g, " ").trim();
+          var ext = parts[3].toLowerCase();
+          var url = "media/" + encodeURIComponent(path.slice(7));
+          var figure = document.createElement("figure");
+          var caption = document.createElement("figcaption");
+          var link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          if (ext === "mp4" || ext === "webm") {
+            var video = document.createElement("video");
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            video.setAttribute("aria-label", title);
+            video.src = url;
+            figure.appendChild(video);
+            link.textContent = title + " (video)";
+            caption.appendChild(link);
+          } else if (ext === "pdf") {
+            link.textContent = title + " (PDF)";
+            caption.appendChild(link);
+          } else {
+            var photo = document.createElement("img");
+            photo.loading = "lazy";
+            photo.alt = title + " — open full size";
+            photo.src = url;
+            link.appendChild(photo);
+            figure.appendChild(link);
+            caption.textContent = title;
+          }
+          figure.appendChild(caption);
+          document.getElementById(group + "-media").appendChild(figure);
+          if (group === "project") document.getElementById("project-empty").hidden = true;
+        });
+      }
+      fetch("media/gallery.json").then(function (response) {
+        return response.json();
+      }).then(showMedia).catch(function () {
+        document.getElementById("project-empty").firstChild.textContent = "Media unavailable. ";
+      });
+
       // Footnotes: every button with class "fn" opens the note it points to
       document.querySelectorAll(".fn").forEach(function (ref) {
         ref.addEventListener("click", function () {
@@ -638,7 +713,7 @@
             if (link) link.classList.toggle("active", entry.isIntersecting);
           });
         }, { rootMargin: "-40% 0px -55% 0px" });
-        ids.forEach(function (id) { io.observe(document.getElementById(id)); });
+        ids.concat(["photos-videos"]).forEach(function (id) { io.observe(document.getElementById(id)); });
       }
     })();
   </script>
