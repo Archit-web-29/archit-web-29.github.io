@@ -331,6 +331,7 @@
     <nav class="toc" aria-label="Contents">
       <h2>Contents</h2>
       <ol>
+        <li><span class="n" aria-hidden="true"></span><a href="#current-work">Current Work</a></li>
         <li><span class="n">1</span><a href="#projects">Projects</a></li>
         <li><span class="n">2</span><a href="#research">Research</a></li>
         <li><span class="n">3</span><a href="#olympiads">Olympiad achievements</a></li>
@@ -342,6 +343,16 @@
     </nav>
 
     <main id="main">
+
+      <section id="current-work" aria-labelledby="h-current-work">
+        <h2 id="h-current-work">Current Work</h2>
+        <p class="meta">December 2026</p>
+        <ul class="items">
+          <li>I’m preparing for ZCO and INOI in C++ and learning how to spot when a solution will run out of time.</li>
+          <li>I’m testing how many different objects I can detect on a live webcam feed while keeping the frame rate smooth.</li>
+          <li>I’m tuning how my RedFormula car responds to steering inputs by adjusting the power to each rear motor.</li>
+        </ul>
+      </section>
 
       <section id="projects" aria-labelledby="h-projects">
         <h2 id="h-projects"><span class="n">1</span>Projects</h2>
@@ -366,6 +377,24 @@
         </div>
 
         <div class="project">
+          <strong>Custom Transformer Models</strong>
+          <p>I built a series of language models, from Tiny50K to a word-level transformer with 25.7 million parameters. I wanted to see what the smaller models could learn with a limited number of parameters.</p>
+          <p class="meta">Language modelling, transformers</p>
+        </div>
+
+        <div class="project">
+          <strong><a href="https://github.com/Archit-web-29/Object-Detector-V3/blob/main/yolo_v4.py" target="_blank" rel="noopener">Object Detector V4</a></strong>
+          <p>I built a webcam app that uses YOLOE to identify objects and outline them with segmentation masks. I can adjust the confidence threshold while the camera is running and watch which detections disappear.</p>
+          <p class="meta">Python, OpenCV, YOLOE</p>
+        </div>
+
+        <div class="project">
+          <strong><a href="https://github.com/Archit-web-29/redformula-final" target="_blank" rel="noopener">RedFormula</a></strong>
+          <p>I wrote control software for a Raspberry Pi 5 RC car. In the rear-wheel-drive version, the car turns by sending different amounts of power to the left and right motors, so it doesn’t need a steering servo.</p>
+          <p class="meta">Robotics, Raspberry Pi, differential steering</p>
+        </div>
+
+        <div class="project">
           <strong>Games</strong>
           <p>Full games built in Unreal Engine and Unity. I am also a registered Fortnite Island Developer with an Island Creator Code, so I can publish my own islands inside Fortnite.</p>
           <p class="meta">Unreal Engine, Unity, UEFN</p>
@@ -375,6 +404,12 @@
           <strong>Prediction Model</strong>
           <p>Created a Python ML model which predicts score of football matches. The predictions made by this model (and some of my own) got me All India Rank 1 and International Rank 8 on FotMob Predict for the 2026-27 Season.</p>
           <p class="meta">Machine Learning, Probability, Python</p>
+        </div>
+
+        <div class="project">
+          <strong>HFT Paper Trading</strong>
+          <p>I built Python notebooks that track price changes, simulate buy and sell orders and save a virtual portfolio between sessions. This lets me test trading rules without risking real money.</p>
+          <p class="meta">Python, Jupyter, market simulation</p>
         </div>
 
         <div class="project">
@@ -411,6 +446,12 @@
           <p>We studied whether large language models know when to answer, ask for clarification, or abstain. Testing an open-weight model on 728 responses across 722 unique question IDs, we observed 80.2% overall behavioral accuracy, but only 32.7% on ambiguous prompts and 70.4% on questions with false premises. The findings suggest that identifying missing context or invalid assumptions is harder than recognizing obviously unknowable information. The study evaluates one model and uses self-reported confidence.</p>
           <p><a href="research.html#knowledge-boundaries">Research summary</a> &nbsp;&middot;&nbsp; <a href="Can_LLMs_Recognize_Their_Own_Knowledge_Boundaries.pdf" target="_blank" rel="noopener">Read preprint (PDF)</a></p>
         </div>
+
+        <div class="project">
+          <strong>Artificial Sociology</strong>
+          <p>What happens when AI agents remember past interactions and have to compete for scarce resources? I’m exploring how memory and reputation affect cooperation in a simulated society of 30 agents.</p>
+          <p class="meta">Research in progress · Multi-agent simulation</p>
+        </div>
       </section>
 
       <section id="olympiads" aria-labelledby="h-olympiads">
@@ -424,6 +465,8 @@
           <li class="silver"><strong>ICSO</strong> <span class="meta">2023–24</span>: Silver medal</li>
           <li class="bronze"><strong>ICSO</strong> <span class="meta">2022–23</span>: Bronze medal</li>
         </ul>
+
+        <p><a href="https://github.com/Archit-web-29/USACO-Jan-2026-Problem-Solutions" target="_blank" rel="noopener">My January 2026 USACO solutions</a> cover Bronze and Silver problems. For the first Silver problem, my Python solution hit the time limit, so I rewrote it in C++17.</p>
 
         <h3><span class="n">3.2</span>Science and social studies</h3>
         <ul class="items">
