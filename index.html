@@ -294,8 +294,25 @@
     #photos-videos .gallery:empty { display: none; }
     #photos-videos figure { margin: 0; min-width: 0; }
     #photos-videos img, #photos-videos video {
-      display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
+      display: block; width: 100%; height: auto; object-fit: contain;
       border: 1px solid var(--rule); box-sizing: border-box;
+    }
+    #photos-videos #project-media { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #photos-videos #project-media video { aspect-ratio: 9 / 16; }
+    #ismun-media video { aspect-ratio: 16 / 9; }
+    #ismun-media .watch { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 .3rem; }
+    #ismun-media button {
+      font: inherit; padding: .35rem .7rem; cursor: pointer; color: var(--ink);
+      background: var(--paper); border: 1px solid var(--muted); border-radius: .3rem;
+    }
+    #ismun-media button:first-child { color: var(--paper); background: var(--ink); }
+    #ismun-media button:disabled { opacity: .6; cursor: wait; }
+    #ismun-media [role="status"] { color: var(--muted); font-size: .9em; }
+    #photos-videos .wide { grid-column: 1 / -1; }
+    #photos-videos figcaption strong { display: block; }
+    @media (max-width: 36rem) {
+      #photos-videos #project-media { grid-template-columns: 1fr; }
+      #project-media video { max-height: 64vh; background: #111; }
     }
     #photos-videos figcaption { margin-top: .4rem; font-size: .92em; overflow-wrap: anywhere; }
   </style>
@@ -560,11 +577,51 @@
       <section id="photos-videos" aria-labelledby="h-photos-videos">
         <h2 id="h-photos-videos">Photos and Videos</h2>
         <h3>Project demos</h3>
-        <div class="gallery" id="project-media"></div>
-        <p class="note" id="project-empty">No photos or videos yet. Try <a href="https://errol-ai.lovable.app" target="_blank" rel="noopener">Errol AI</a> or explore <a href="ismun-barcodes.html">how I built the ISMUN barcode system</a>.</p>
+        <div class="gallery" id="project-media">
+          <figure>
+            <video controls playsinline preload="none" aria-label="RedFormula · Controller test" poster="media/portfolio/redformula-controller.png" src="media/portfolio/redformula-controller.mp4"></video>
+            <figcaption><strong>RedFormula · Controller test</strong> The Raspberry Pi car, DualSense controller and terminal log show how I check drive inputs and the stop command.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" aria-label="RedFormula · Wheel test" poster="media/portfolio/redformula-wheel.png" src="media/portfolio/redformula-wheel.mp4"></video>
+            <figcaption><strong>RedFormula · Wheel test</strong> With the chassis lifted, I test the motor and watch the wheel spin up and stop.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" aria-label="Live 3D orientation" poster="media/portfolio/orientation.png" src="media/portfolio/orientation.mp4"></video>
+            <figcaption><strong>Live 3D orientation</strong> As I tilt the sensor, the model rotates on screen and the pitch, roll and yaw readings change.</figcaption>
+          </figure>
+        </div>
 
-        <h3>Achievement records</h3>
-        <div class="gallery" id="achievement-media"></div>
+        <h3>ISMUN 2K26</h3>
+        <figure id="ismun-media">
+          <video id="ismun-video" playsinline preload="none" aria-label="ISMUN 2K26 tech team awards" poster="media/portfolio/ismun-award.png"></video>
+          <figcaption>
+            <strong>Best Member of Tech</strong>
+            After the tech team’s opening remarks, the presenters announce my award and describe the ID cards and <a href="ismun-barcodes.html">barcode system</a> I built.
+            <div class="watch">
+              <button type="button" data-start="185">Watch the award (3:05)</button>
+              <button type="button" data-start="0">Play from start</button>
+            </div>
+            <span role="status">5:07 · 56 MB</span>
+            <noscript>Enable JavaScript to play the ceremony.</noscript>
+          </figcaption>
+        </figure>
+
+        <h3>Certificates</h3>
+        <div class="gallery" id="achievement-media">
+          <figure>
+            <a href="media/portfolio/huso.jpeg" target="_blank" rel="noopener"><img loading="lazy" src="media/portfolio/huso.jpeg" alt="HUSO India · Top 100 certificate, open full size"></a>
+            <figcaption><strong>HUSO India · Top 100</strong> Harvard Undergraduate Science Olympiad India, 2025–26. This certificate recognises my place among the top 100 participants.</figcaption>
+          </figure>
+          <figure>
+            <a href="media/portfolio/nstse.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/portfolio/nstse.jpg" alt="NSTSE · 83% certificate, open full size"></a>
+            <figcaption><strong>NSTSE · 83%</strong> Unified Council Certificate of Distinction for the Class 8 National Level Science Talent Search Examination, 2025–26.</figcaption>
+          </figure>
+          <figure class="wide">
+            <a href="media/portfolio/nextgen.jpeg" target="_blank" rel="noopener"><img loading="lazy" src="media/portfolio/nextgen.jpeg" alt="NextGen@IITB · IIT Bombay certificate, open full size"></a>
+            <figcaption><strong>NextGen@IITB · IIT Bombay</strong> Certificate of participation in IIT Bombay’s School Outreach programme, 1–6 July 2025.</figcaption>
+          </figure>
+        </div>
         <ul class="items">
           <li><a href="https://www.learnwithleaders.com/competitions/harvard-undergraduate-science-olympiad-india/images/Result%20%20-%20Top%20100%20India%20Results%20-%20Round%201%20HUSO%20Exam%202025%20-26.pdf" target="_blank" rel="noopener">HUSO Round 1 results (PDF)</a> &middot; Junior division, 2025–26 &middot; All India Rank 15</li>
           <li><a href="research.html">Research summaries and preprints</a> &middot; Two papers on AI reasoning and uncertainty</li>
@@ -644,6 +701,43 @@
         }
       });
 
+      // Reassemble the original recording only on request.
+      var ceremony = document.getElementById("ismun-video");
+      var watchButtons = document.querySelectorAll("#ismun-media button");
+      var playbackStatus = document.querySelector('#ismun-media [role="status"]');
+      watchButtons.forEach(function (button) {
+        button.addEventListener("click", async function () {
+          if (!ceremony.src) {
+            watchButtons.forEach(function (b) { b.disabled = true; });
+            try {
+              var pieces = [];
+              for (var i = 0; i < 8; i++) {
+                playbackStatus.textContent = "Loading recording… " + (i + 1) + " of 8";
+                var response = await fetch("media/portfolio/ismun-" + i + ".part");
+                if (!response.ok) throw new Error("Missing video part");
+                pieces.push(await response.blob());
+              }
+              var recording = new Blob(pieces, { type: "video/mp4" });
+              if (recording.size !== 56193732) throw new Error("Incomplete video");
+              ceremony.src = URL.createObjectURL(recording);
+              ceremony.controls = true;
+            } catch (error) {
+              playbackStatus.textContent = "The recording couldn’t load. Please try again.";
+              return;
+            } finally {
+              watchButtons.forEach(function (b) { b.disabled = false; });
+            }
+          }
+          ceremony.currentTime = Number(button.dataset.start);
+          playbackStatus.textContent = "5:07 · ISMUN 2K26";
+          try {
+            await ceremony.play();
+          } catch (error) {
+            playbackStatus.textContent = "Press play in the video to continue.";
+          }
+        });
+      });
+
       // Add project- or achievement- files to media/. The filename becomes the caption.
       function showMedia(paths) {
         paths.forEach(function (path) {
@@ -683,13 +777,12 @@
           }
           figure.appendChild(caption);
           document.getElementById(group + "-media").appendChild(figure);
-          if (group === "project") document.getElementById("project-empty").hidden = true;
         });
       }
       fetch("media/gallery.json").then(function (response) {
         return response.json();
       }).then(showMedia).catch(function () {
-        document.getElementById("project-empty").firstChild.textContent = "Media unavailable. ";
+        // The curated gallery above works without the optional file listing.
       });
 
       // Footnotes: every button with class "fn" opens the note it points to
