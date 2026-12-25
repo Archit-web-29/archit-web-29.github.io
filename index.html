@@ -5,16 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archit Ranjan</title>
 <link rel="canonical" href="https://architranjan.me/">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<header><a class="brand" href="./">Archit Ranjan<span>.</span></a>
+<header><div class="mast"><a class="brand" href="./">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
 <nav aria-label="Main"><a href="./" aria-current="page">Home</a>
 <a href="achievements.html">Achievements</a>
-<a href="projects.html">Projects</a>
-<a href="research.html">Research</a>
 <a href="photos-videos.html">Photos &amp; Videos</a>
-<a href="contact.html">Contact</a></nav></header>
+</nav></header>
 <main id="main">
 <h1>Abstract</h1>
 <div class="abstract">
@@ -22,10 +50,11 @@
 <p>Lately I’ve been learning C++ for the Indian Computing Olympiad and figuring out how to steer a Raspberry Pi car by changing the speed of each wheel.</p>
 <p>I also make games in Unity and Unreal Engine. Unity is my favourite. When I’m away from my code, I’m usually playing football, Phasmophobia, Fortnite or Marvel’s Spider-Man: Miles Morales.</p>
 </div>
+<section id="contact"><h2>Contact</h2><div><p>For project enquiries, email me at <a href="mailto:archit@architranjan.me">archit@architranjan.me</a>.</p><p>Personal email · <a href="mailto:architranjan29@gmail.com">architranjan29@gmail.com</a></p><p><a href="https://github.com/Archit-web-29">GitHub</a> · <a href="https://www.kaggle.com/architranjan29">Kaggle</a></p></div></section>
 </main>
 
 <script>function followOldLink(){
-  const pages = {"#photos-videos":"photos-videos","#projects":"projects","#current-work":"projects","#research":"research","#contact":"contact","#olympiads":"achievements","#other":"achievements","#sports":"achievements","#kaggle":"achievements"};
+  const pages = {"#photos-videos":"photos-videos","#projects":"achievements","#current-work":"achievements","#research":"achievements","#olympiads":"achievements","#other":"achievements","#sports":"achievements","#kaggle":"achievements"};
   const page = pages[location.hash];
   if(page) location.replace(page+".html"+location.hash);
 }

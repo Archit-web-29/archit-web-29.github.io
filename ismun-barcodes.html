@@ -5,19 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISMUN barcode system · Archit Ranjan</title>
 <link rel="canonical" href="https://architranjan.me/ismun-barcodes.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<header><a class="brand" href="./">Archit Ranjan<span>.</span></a>
+<header><div class="mast"><a class="brand" href="./">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
 <nav aria-label="Main"><a href="./">Home</a>
 <a href="achievements.html">Achievements</a>
-<a href="projects.html">Projects</a>
-<a href="research.html">Research</a>
 <a href="photos-videos.html">Photos &amp; Videos</a>
-<a href="contact.html">Contact</a></nav></header>
+</nav></header>
 <main id="main">
 <h1>ISMUN barcode system</h1>
-<p><a href="projects.html">← Projects</a> · <a href="photos-videos.html#ismun-media">Watch the award</a></p>
+<p><a href="achievements.html#projects">← Projects</a> · <a href="photos-videos.html#ismun-media">Watch the award</a></p>
 <section id="ismun-story"><h2>My acceptance to ISMUN 2K26</h2></section>
     <p>'ISMUN' for International Singhania Model United Nations is a MUN hosted every year by Smt. Sulochanadevi Singhania School. The delegation
     part of ISMUN is open to every student of every school, yet the OC (Organising Committee) part is open to only students of Sulochanadevi

@@ -5,18 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achievements · Archit Ranjan</title>
 <link rel="canonical" href="https://architranjan.me/achievements.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-<header><a class="brand" href="./">Archit Ranjan<span>.</span></a>
+<header><div class="mast"><a class="brand" href="./">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
 <nav aria-label="Main"><a href="./">Home</a>
 <a href="achievements.html" aria-current="page">Achievements</a>
-<a href="projects.html">Projects</a>
-<a href="research.html">Research</a>
 <a href="photos-videos.html">Photos &amp; Videos</a>
-<a href="contact.html">Contact</a></nav></header>
+</nav></header>
 <main id="main">
 <h1>Achievements</h1>
+<nav class="jump" aria-label="On this page"><a href="#olympiads">Informatics</a><a href="#huso">Science</a><a href="#other">Awards</a><a href="#kaggle">Kaggle</a><a href="#sports">Sport</a><a href="#projects">Projects</a><a href="#research">Research</a></nav>
 <section id="olympiads"><h2>Informatics</h2>
 <ul><li><strong>USACO Gold</strong> · Promoted to Gold after perfect scores in Bronze and Silver (1,000/1,000 each).</li>
 <li>Accepted into <a href="https://ois.samikgoyal.com/">OIS (Olympiads in Informatics Society)</a>.</li>
@@ -61,6 +90,94 @@
 <section id="sports"><h2>Sport</h2><ul><li>I play for Evolution United Football Club’s first team. We placed third at a five-day tournament in Kolhapur.</li>
 <li>My predictions on FotMob Predict reached first in India and eighth worldwide in the 2026–27 season. I combined my own picks with a Python model.</li>
 <li>I ran 4 km in 22 minutes.</li></ul></section>
+<section id="projects"><h2>Projects</h2>
+<p><a href="https://github.com/Archit-web-29">GitHub repositories</a> · <a href="photos-videos.html#project-media">Watch project demos</a></p><section id="current-work"><h3>Current work</h3><p class="meta">December 2026</p>
+        <ul class="items">
+          <li>I’m preparing for ZCO and INOI in C++ and learning how to spot when a solution will run out of time.</li>
+          <li>I’m testing how many different objects I can detect on a live webcam feed while keeping the frame rate smooth.</li>
+          <li>I’m tuning how my RedFormula car responds to steering inputs by adjusting the power to each rear motor.</li>
+        </ul></section><section><h3>AI and computer vision</h3><div class="project">
+          <strong><a href="https://errol-ai.lovable.app" target="_blank" rel="noopener">Errol AI</a></strong>
+          <p>My biggest project: an LLM-based assistant built on several model APIs with retrieval-augmented generation. Some models are free, some have limited uses, and some are paid. I reduced hallucinations with better system prompts and cut latency by switching to faster API providers.</p>
+          <p class="meta">LLM APIs, RAG, prompt engineering</p>
+          <p><a href="errol-ai.html">How Errol AI works</a></p>
+        </div>
+<div class="project">
+          <strong>archit_ug</strong>
+          <p>A Python library that gives anyone access to a free AI chatbot from a few lines of code.</p>
+          <p class="meta">Python, open source</p>
+        </div>
+<div class="project">
+          <strong>Vortexa AI and Aqon AI</strong>
+          <p>Smaller language-model experiments. Vortexa V2 Pro runs with a 4,092-token context.</p>
+          <p class="meta">Language models</p>
+        </div>
+<div class="project">
+          <strong>Custom Transformer Models</strong>
+          <p>I built a series of language models, from Tiny50K to a word-level transformer with 25.7 million parameters. I wanted to see what the smaller models could learn with a limited number of parameters.</p>
+          <p class="meta">Language modelling, transformers</p>
+        </div>
+<div class="project">
+          <strong><a href="https://github.com/Archit-web-29/Object-Detector-V3/blob/main/yolo_v4.py" target="_blank" rel="noopener">Object Detector V4</a></strong>
+          <p>I built a webcam app that uses YOLOE to identify objects and outline them with segmentation masks. I can adjust the confidence threshold while the camera is running and watch which detections disappear.</p>
+          <p class="meta">Python, OpenCV, YOLOE</p>
+        </div></section>
+<section><h3>Robotics and event software</h3><div class="project">
+          <strong><a href="https://github.com/Archit-web-29/redformula-final" target="_blank" rel="noopener">RedFormula</a></strong>
+          <p>I wrote control software for a Raspberry Pi 5 RC car. In the rear-wheel-drive version, the car turns by sending different amounts of power to the left and right motors, so it doesn’t need a steering servo.</p>
+          <p class="meta">Robotics, Raspberry Pi, differential steering</p>
+        </div>
+<div class="project">
+          <strong>Barcode Scanner and Logger</strong>
+          <p>I generated barcodes for more than 600 people at ISMUN 2K26. My software logged more than 4,000 scans during the event.</p>
+          <p class="meta">Optimization, ISMUN 2K26, Barcode Development</p>
+          <p><a href="ismun-barcodes.html">ISMUN barcode system details</a></p>
+        </div></section>
+<section><h3>Games and mods</h3><div class="project">
+          <strong>Games</strong>
+          <p>Full games built in Unreal Engine and Unity. I am also a registered Fortnite Island Developer with an Island Creator Code, so I can publish my own islands inside Fortnite.</p>
+          <p class="meta">Unreal Engine, Unity, UEFN</p>
+        </div>
+<div class="project">
+          <strong>Minecraft Mods</strong>
+          <p>I write Minecraft mods in Java.</p>
+          <p class="meta">Game Development, Java</p>
+        </div></section>
+<section><h3>Modelling and simulation</h3><div class="project">
+          <strong>Prediction Model</strong>
+          <p>I built a Python model to predict football scores and combined its forecasts with my own picks on FotMob Predict.</p>
+          <p class="meta">Machine Learning, Probability, Python</p>
+        </div>
+<div class="project">
+          <strong>HFT Paper Trading</strong>
+          <p>I built Python notebooks that track price changes, simulate buy and sell orders and save a virtual portfolio between sessions. This lets me test trading rules without risking real money.</p>
+          <p class="meta">Python, Jupyter, market simulation</p>
+        </div></section>
+<section><h3>Cybersecurity</h3><div class="project">
+          <strong>Cybersecurity demos</strong>
+          <p>Harmless demonstration programs that show how common malware behaves and how to stay protected, presented at my school science fair to raise awareness.</p>
+          <p class="meta">Security education, <a href="https://github.com/archit-web-29" target="_blank" rel="noopener">code on GitHub</a></p>
+        </div></section></section>
+<section id="research"><h2>Research</h2>
+<div>
+<section id="paper">
+<h3>Adversarial Collaboration Between AI Agents Under Uncertainty</h3>
+<p class="meta">Archit Ranjan &middot; Independent researcher &middot; May 2026 &middot; Preprint</p>
+<h4>Summary</h4>
+<p>This preprint examines when collaborating AI agents produce more reliable answers than a single model. It presents a closed-loop system with three roles: a generator proposes a response, an adversary tries to find mistakes, and an independent verifier determines whether the criticism is valid. Only verified failures trigger a revision.</p>
+<p>The paper reports 87% accuracy for adversarial validation on its reasoning tasks, versus 50% for the single-agent baseline and 62% for self-refinement. The author notes that the evaluation is relatively small and that the method increases cost and latency, with its effectiveness dependent on reliable verification.</p>
+<p><a href="Adversarial_Collaboration_Between_AI_Agents_Under_Uncertainty.pdf" target="_blank" rel="noopener">Read the full preprint (PDF)</a></p>
+</section>
+<section id="knowledge-boundaries">
+<h3>Can LLMs Recognize Their Own Knowledge Boundaries?</h3>
+<p class="meta">Archit Ranjan and Adit Maheshwari &middot; Independent researchers &middot; May 2026 &middot; Preprint</p>
+<h4>Summary</h4>
+<p>This preprint asks whether a language model can recognize when it should answer a question, abstain because information is unknowable, ask for clarification when important context is missing, or reject a false assumption. Instead of evaluating only factual accuracy, we created a behavioral benchmark covering answerable questions, ambiguity, false premises, epistemic impossibility, logic problems, and uncertainty.</p>
+<p>We evaluated the open-weight model <span class="tt">openai/gpt-oss-120b</span> across 728 responses (722 unique question IDs). It achieved 80.2% overall behavioral accuracy and 94.1% structured-output parse success. The greatest weaknesses were ambiguous questions (32.7% accuracy) and false-premise questions (70.4% accuracy), even though average self-reported confidence was 91.9 out of 100. These findings suggest that recognizing obvious unknowability is easier than knowing when to request missing context or challenge a question's assumptions.</p>
+<p class="note">Limitations: the evaluation used a single model, a manually curated English-language benchmark, single-turn prompts, and self-reported rather than calibrated confidence.</p>
+<p><a href="Can_LLMs_Recognize_Their_Own_Knowledge_Boundaries.pdf" target="_blank" rel="noopener">Read the full preprint (PDF)</a></p>
+</section>
+<section><h3>Artificial Sociology</h3><p class="meta">Work in progress</p><p>What happens when AI agents remember past interactions and have to compete for scarce resources? I’m exploring how memory and reputation affect cooperation in a simulated society of 30 agents.</p></section></div></section>
 </main>
 <footer><a href="./">Home</a><a href="#main">Back to top ↑</a></footer>
 
