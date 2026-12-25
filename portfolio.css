@@ -1,12 +1,12 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#000;--paper:#fff;--sans:system-ui,-apple-system,sans-serif}
+:root{color-scheme:light;--ink:#000;--paper:#fff;--link:#0645c0;--highlight:#905000;--sans:system-ui,-apple-system,sans-serif}
 body{margin:0 auto;padding:0 clamp(20px,5vw,48px) 5rem;max-width:870px;background:var(--paper);color:var(--ink);font:1.115rem/1.62 Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
 header{padding:clamp(2rem,7vw,4.5rem) 0 1rem;border-bottom:1px solid var(--ink)}
-a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.2em}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .brand{font-size:clamp(2.15rem,7vw,3.25rem);letter-spacing:-.045em;font-weight:bold;line-height:1.1;color:inherit;text-decoration:none}
-:root[data-theme="dark"]{color-scheme:dark;--ink:#fff;--paper:#000}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#fff;--paper:#000;--link:#83baff;--highlight:#ffca65}
 html{background:var(--paper);color:var(--ink)}
 ::selection{color:var(--paper);background:var(--ink)}
 .mast{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
@@ -17,6 +17,7 @@ html{background:var(--paper);color:var(--ink)}
   .switching,.switching body,.switching header,.switching main *,.switching footer,.switching a,.switching button{transition:background-color .28s ease,color .28s ease,border-color .28s ease}
   .switching #theme svg{transition:transform .48s cubic-bezier(.2,.8,.2,1)}
 }
+.highlight{color:var(--highlight)}
 #contact{border-top:1px solid;margin-top:2rem}
 .jump a{text-decoration:underline}
 #projects>h2,#research>h2{font-size:2rem}
@@ -24,7 +25,7 @@ html{background:var(--paper);color:var(--ink)}
 @media(max-width:400px){nav[aria-label="Main"]{column-gap:.75rem;font-size:.86rem}.brand{font-size:1.85rem}}
 nav,.watch,.days{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1.35rem;font:500 .93rem/1.6 var(--sans)}
 nav a{text-decoration:none;padding:.2rem 0}
-nav a[aria-current],nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.45em;text-decoration-color:var(--ink);text-decoration-thickness:2px}
+nav a[aria-current],nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.45em;text-decoration-color:currentColor;text-decoration-thickness:2px}
 main{margin-top:2.3rem}
 h1,h2,h3{line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
 h1{font-size:2rem}h2{font-size:1.55rem;margin:2rem 0 .65rem}h3{font-size:1.22rem;margin:1.55rem 0 .65rem}
