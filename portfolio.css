@@ -28,9 +28,8 @@ nav,.watch,.days{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1.35re
 nav a{text-decoration:none;padding:.2rem 0}
 nav a[aria-current],nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.45em;text-decoration-color:currentColor;text-decoration-thickness:2px}
 main{margin-top:2rem;counter-reset:section figure table}
-header nav{justify-content:center;align-items:center;background:#000;border-block:1px solid var(--ink);padding:.24rem .4rem;font-size:1.05rem;column-gap:clamp(.75rem,4vw,2.2rem)}
-header nav a,header nav a:hover,header nav a[aria-current],header nav a:visited{color:#fff}
-header nav a:focus-visible{outline-color:#fff}
+header nav{justify-content:center;align-items:center;border-block:1px solid var(--ink);padding:.24rem .4rem;font-size:1.05rem;column-gap:clamp(.75rem,4vw,2.2rem)}
+header nav a,header nav a:hover,header nav a[aria-current],header nav a:visited{color:var(--ink)}
 header nav a[aria-current]{text-decoration-thickness:1px;text-underline-offset:.28em}
 .jump{justify-content:center;border-block:1px solid;padding:.65rem 0;gap:.3rem 1rem}
 main>h1{text-align:center;margin:0 0 1.2rem}
