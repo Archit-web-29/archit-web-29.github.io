@@ -20,10 +20,11 @@
   addEventListener("pageshow",apply);
 })();
 </script>
-<link rel="stylesheet" href="portfolio.css?v=20261225b">
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261226a">
 </head>
-<body>
-<header><div class="mast"><a class="brand" href="./?v=20261225b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<body class="home">
+<header><div class="mast"><a class="brand" href="./?v=20261226a">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
 </button></div>
 <script>
@@ -39,9 +40,9 @@
   });
 })();
 </script>
-<nav aria-label="Main"><a href="./?v=20261225b" aria-current="page">Home</a>
-<a href="achievements.html?v=20261225b">Achievements</a>
-<a href="photos-videos.html?v=20261225b">Photos &amp; Videos</a>
+<nav aria-label="Main"><a href="./?v=20261226a" aria-current="page">Home</a>
+<a href="achievements.html?v=20261226a">Achievements</a>
+<a href="photos-videos.html?v=20261226a">Photos &amp; Videos</a>
 </nav></header>
 <main id="main">
 <h1>Abstract</h1>
@@ -56,7 +57,7 @@
 <script>function followOldLink(){
   const pages = {"#photos-videos":"photos-videos","#projects":"achievements","#current-work":"achievements","#research":"achievements","#olympiads":"achievements","#other":"achievements","#sports":"achievements","#kaggle":"achievements"};
   const page = pages[location.hash];
-  if(page) location.replace(page+".html?v=20261225b"+location.hash);
+  if(page) location.replace(page+".html?v=20261226a"+location.hash);
 }
 followOldLink();
 addEventListener("hashchange",followOldLink);</script>
