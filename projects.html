@@ -1,4 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Archit Ranjan</title>
-<link rel="canonical" href="achievements.html#projects">
-<script>location.replace("achievements.html"+(["#paper","#knowledge-boundaries","#current-work"].includes(location.hash)?location.hash:"#projects"))</script>
-<noscript><meta http-equiv="refresh" content="0;url=achievements.html#projects"></noscript></head><body><a href="achievements.html#projects">Continue to projects</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected projects · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/projects.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b" aria-current="page">Projects</a>
+<a href="research.html?v=20261228b">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>Selected projects</h1>
+<div id="projects"><div class="features">
+<article><h2><a href="ismun-barcodes.html">ISMUN meal check-in</a></h2>
+<p>How do you stop a second meal claim when the internet drops? I built the barcode tools our school’s organising team used to log <strong>over 4,000 scans for more than 600 participants</strong>.</p>
+<p class="meta"><a href="ismun-barcodes.html#logger">Logger source</a> · <a href="ismun-barcodes.html#performance">Benchmarks</a> · <a href="photos-videos.html#ismun-media">Award video</a></p></article>
+<article><h2><a href="redformula.html">RedFormula</a></h2>
+<p>Our Raspberry Pi car steers with two rear motors. I worked on the software that decides when to correct a drift and when to let the driver turn.</p>
+<p class="meta"><a href="redformula.html#replay">Steering simulation</a> · <a href="photos-videos.html#project-media">Controller and wheel tests</a></p></article>
+<article><h2><a href="object-detector.html">Object Detector V4</a></h2>
+<p>I built a webcam app that lets me change the confidence threshold while YOLOE is running. A small adjustment can make an object disappear from the display even when it hasn’t moved.</p>
+<p class="meta"><a href="object-detector.html#threshold">Try the threshold demo</a> · <a href="https://github.com/Archit-web-29/Object-Detector-V3/blob/84d12e5fe96bc0f6453ae0605840f0a514e0c6f6/yolo_v4.py">Python source</a></p></article>
+</div></div><p><a href="archive.html">Browse the project archive</a> · <a href="https://github.com/Archit-web-29/">GitHub</a></p><section id="current-work"><h2>Current work</h2><p class="meta">December 2026</p>
+        <ul class="items">
+          <li>I’m preparing for ZCO and INOI in C++ and learning how to spot when a solution will run out of time.</li>
+          <li>I’m testing how many different objects I can detect on a live webcam feed while keeping the frame rate smooth.</li>
+          <li>I’m tuning how my RedFormula car responds to steering inputs by adjusting the power to each rear motor.</li>
+        </ul></section><script>if(["#paper","#knowledge-boundaries"].includes(location.hash))location.replace("research.html"+location.hash)</script>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

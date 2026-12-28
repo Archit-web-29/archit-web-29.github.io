@@ -1,4 +1,62 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Archit Ranjan</title>
-<link rel="canonical" href="achievements.html#research">
-<script>location.replace("achievements.html"+(["#paper","#knowledge-boundaries","#current-work"].includes(location.hash)?location.hash:"#research"))</script>
-<noscript><meta http-equiv="refresh" content="0;url=achievements.html#research"></noscript></head><body><a href="achievements.html#research">Continue to research</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/research.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b">Projects</a>
+<a href="research.html?v=20261228b" aria-current="page">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>Research</h1>
+<div id="research"><p>When should a model change its answer? When should it ask a question first? These two preprints look at different ways an AI system can handle doubt.</p>
+<section id="knowledge-boundaries"><h2><a href="knowledge-boundaries.html">Can LLMs Recognize Their Own Knowledge Boundaries?</a></h2><p class="meta">Archit Ranjan and Adit Maheshwari · May 2026 · Preprint</p>
+<p>Across 728 responses, the model chose the expected behaviour 80.2% of the time. When it needed to ask for clarification, it did so only 32 times in 98 attempts.</p><p><a href="knowledge-boundaries.html">Inspect the errors</a> · <a href="Can_LLMs_Recognize_Their_Own_Knowledge_Boundaries.pdf">Full paper (PDF)</a></p></section>
+<section id="paper"><h2><a href="adversarial-collaboration.html">Adversarial Collaboration Between AI Agents Under Uncertainty</a></h2><p class="meta">Archit Ranjan · May 2026 · Preprint</p>
+<p>I tested a rule for revising an answer. A second model could challenge it, but a third had to confirm the error before the first model tried again.</p><p><a href="adversarial-collaboration.html">Compare the methods</a> · <a href="Adversarial_Collaboration_Between_AI_Agents_Under_Uncertainty.pdf">Full paper (PDF)</a></p></section>
+<section><h2>Artificial Sociology</h2><p class="meta">Work in progress · December 2026</p><p>I’m exploring how memory and reputation affect cooperation when 30 simulated agents compete for scarce resources.</p></section></div>
+<script>if(location.hash==="#current-work")location.replace("projects.html#current-work")</script>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

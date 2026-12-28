@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial Collaboration Between AI Agents Under Uncertainty · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/adversarial-collaboration.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b">Projects</a>
+<a href="research.html?v=20261228b" aria-current="page">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>Adversarial Collaboration Between AI Agents Under Uncertainty</h1>
+<p class="meta">Archit Ranjan · Sole author · May 2026 · <a href="Adversarial_Collaboration_Between_AI_Agents_Under_Uncertainty.pdf">Preprint (PDF)</a></p>
+<p>What if the first answer is right and the criticism is wrong? I tested whether a separate verifier could help a model decide which objections deserved a rewrite.</p>
+<section><h2>The experiment</h2><p>I used reasoning problems in mathematics, physics, chemistry, biology and logic. The tasks were chosen to expose mistakes such as arithmetic slips and unsupported assumptions.</p>
+<ol><li>GPT-5.4 mini proposed a solution.</li><li>GPT-4.1 mini looked for a specific mistake or counterexample.</li><li>GPT-4.1 checked the objection. If it held up, the original model revised its answer. Otherwise the loop stopped.</li></ol>
+<p>I set temperature to zero and allowed up to three refinement iterations per problem. The two comparisons were a direct answer and a model reviewing its own work.</p></section>
+<section><h2>How often did a revision help?</h2>
+<div class="table-wrap"><table><caption>Reported results from Table 1 of the preprint.</caption><thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th><th scope="col">Errors corrected</th><th scope="col">Mean iterations</th></tr></thead><tbody><tr><th scope="row">Single agent</th><td>50%</td><td>0%</td><td>0.00</td></tr><tr><th scope="row">Self-refinement</th><td>62%</td><td>25%</td><td>1.38</td></tr><tr><th scope="row">Verified critique</th><td>87%</td><td>75%</td><td>1.75</td></tr></tbody></table></div>
+<p>Verified critique scored 25 percentage points above self-refinement. It corrected 75% of initially wrong solutions. The extra calls cost roughly $1–$2 per advanced query and took about two to three minutes in this experiment.</p></section>
+<section><h2>Limits and replication</h2><p>The task set was small. The comparison changes both the reviewer and the verification procedure, so it cannot isolate how much of the gain came from verification alone. A verifier can also miss an error.</p>
+<p>To try the protocol, prepare reasoning questions with independently checked solutions. Save the first answer for each question, then branch from that same answer for self-review and verified critique. Follow Algorithm 1, record each revision and score the final answers against the key. Divide fixes by the number of initially wrong answers to get the correction rate.</p></section>
+<section><h2>Check the numbers</h2><p>Download the <a href="validation.csv" download>Table 1 data (CSV)</a> and <a href="check_results.py" download>Python calculation script</a> into the same folder. Run this command there with Python 3.</p><pre>python3 check_results.py validation.csv</pre><p class="note">The script uses the published table. The original inference code, full prompt set and individual model responses are unavailable here, so this check cannot repeat the model runs.</p></section>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

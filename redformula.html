@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedFormula · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/redformula.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b" aria-current="page">Projects</a>
+<a href="research.html?v=20261228b">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>RedFormula</h1>
+<p class="meta">Robotics · Raspberry Pi 5 · <a href="https://github.com/Archit-web-29/redformula-final/tree/be855dcee67274d5c839cdfe2f05fe05c22f9a35">Source and setup</a> · <a href="photos-videos.html#project-media">Watch both hardware tests</a></p>
+<p>With no steering servo, our car turns by sending different amounts of power to the rear motors. That creates a puzzle when the car pulls right. Did the driver ask for a turn, or does one motor need a correction?</p>
+<section><h2>My part in the car</h2><p>I worked on the drive software for our team’s car. The rear-wheel version builds on <a href="https://github.com/skynimi/redformula-updated/tree/09414526050eba26f730f1d9e39050b751edada1">an earlier controller</a>. The <a href="https://github.com/Archit-web-29/redformula-final/blob/be855dcee67274d5c839cdfe2f05fe05c22f9a35/control.py">mixer</a> increases left throttle and decreases right throttle for a right turn. If either side hits its limit, it scales both commands together.</p>
+<p>In one replay, the resting stick read +0.085. That was outside the old ±0.06 neutral range, so the software treated it as a turn and stopped correcting drift. The revised controller records the stick’s resting position and uses the gyro to hold a straight heading when the stick is centred.</p></section>
+<section id="replay"><h2>What changed over four passes?</h2>
+<p>Each simulated pass lasts four seconds. The controller carries a learned motor correction into the next pass. Here’s how far the car ended up pointing from straight ahead in the green preset.</p>
+<table><caption>Simulated final heading. Negative values mean right.</caption><thead><tr><th>Right motor strength</th><th>Pass 1</th><th>Pass 4</th></tr></thead><tbody>
+<tr><td>95%</td><td>−0.244°</td><td>−0.002°</td></tr><tr><td>98%</td><td>−0.097°</td><td>−0.001°</td></tr><tr><td>105%</td><td>+0.233°</td><td>+0.006°</td></tr></tbody></table>
+<p>The controller passed 56 software tests with simulated hardware. The model leaves out tyre grip and battery sag. A wheel spinning on a raised chassis tells me the motor responds, but I still need track measurements to say how straight the car drives.</p></section>
+<section><h2>Run the replay</h2><p>Download the linked revision and run these commands in its directory with Python 3. No car is required. Compare preset 1 in the output with the table above.</p><pre>python3 test_logic.py
+python3 timing.py</pre></section>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

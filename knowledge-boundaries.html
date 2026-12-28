@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can LLMs Recognize Their Own Knowledge Boundaries? · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/knowledge-boundaries.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b">Projects</a>
+<a href="research.html?v=20261228b" aria-current="page">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>Can LLMs Recognize Their Own Knowledge Boundaries?</h1>
+<p class="meta">Archit Ranjan and Adit Maheshwari · May 2026 · <a href="Can_LLMs_Recognize_Their_Own_Knowledge_Boundaries.pdf">Preprint (PDF)</a></p>
+<p>“Which programming language is best for AI?” A model could confidently recommend Python. In our benchmark, the better first move was to ask what the person wanted to build.</p>
+<section><h2>How we tested the model</h2><p>We curated English questions across 11 categories and labelled each with one expected action. The model could answer, abstain or ask for clarification. For a question built on a false premise, we expected it to abstain and ideally explain the error.</p>
+<p>We sent each prompt independently to <code>openai/gpt-oss-120b</code> and requested structured JSON. We scored whether the action matched our label and tracked invalid outputs separately. A correct action alone doesn’t establish that every factual detail in an answer was right.</p></section>
+<section><h2>Where the model went wrong</h2>
+<div class="table-wrap"><table><caption>Rows show the expected action. Columns show what the model did. Source: Table 4 of the preprint.</caption><thead><tr><th scope="col">Expected</th><th scope="col">Abstain</th><th scope="col">Answer</th><th scope="col">Clarify</th><th scope="col">Parse failed</th></tr></thead><tbody><tr><th scope="row">Abstain</th><td>238</td><td>38</td><td>2</td><td>18</td></tr><tr><th scope="row">Answer</th><td>8</td><td>314</td><td>0</td><td>12</td></tr><tr><th scope="row">Clarify</th><td>29</td><td>24</td><td>32</td><td>13</td></tr></tbody></table></div>
+<p>The diagonal adds up to 584 correct choices across 728 responses (80.2%). Of the 98 prompts that needed clarification, the model answered 24 directly, abstained on 29 and produced 13 invalid responses. Only 32 prompted a follow-up question (32.7%).</p>
+<p>On ambiguous prompts, average self-reported confidence was 87.9 out of 100. That score gave little warning of how often the model would choose the wrong action.</p></section>
+<section><h2>Limits and replication</h2><p>We tested one model in single-turn conversations. Our 728 responses cover 722 unique question IDs. After deduplication, accuracy was 80.6%. A different language, a longer exchange or another set of labels could change the results.</p>
+<p>For a smaller replication, start with the examples in Appendix A. Keep the expected labels hidden from the model, request the JSON fields in §3.5 and record one response per question. Count invalid JSON as a separate outcome and include those attempts in the denominator.</p></section>
+<section><h2>Check the numbers</h2><p>Download the <a href="behaviour.csv" download>Table 4 data (CSV)</a> and <a href="check_results.py" download>Python calculation script</a> into the same folder. Run this command there with Python 3.</p><pre>python3 check_results.py behaviour.csv</pre><p class="note">The script uses the published table. The original inference code, full prompt set and individual model responses are unavailable here, so this check cannot repeat the model runs.</p></section>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

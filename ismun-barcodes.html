@@ -21,10 +21,10 @@
 })();
 </script>
 <link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=20261226b">
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
 </head>
 <body>
-<header><div class="mast"><a class="brand" href="./?v=20261226a">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
 </button></div>
 <script>
@@ -40,35 +40,20 @@
   });
 })();
 </script>
-<nav aria-label="Main"><a href="./?v=20261226a">Home</a>
-<a href="achievements.html?v=20261226a">Achievements</a>
-<a href="photos-videos.html?v=20261226a">Photos &amp; Videos</a>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b" aria-current="page">Projects</a>
+<a href="research.html?v=20261228b">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
 </nav></header>
 <main id="main">
 <h1>ISMUN barcode system</h1>
-<p><a href="achievements.html?v=20261226a#projects">← Projects</a> · <a href="photos-videos.html?v=20261226a#ismun-media">Watch the award</a></p>
-<section id="ismun-story"><h2>My acceptance to ISMUN 2K26</h2></section>
-    <p>'ISMUN' for International Singhania Model United Nations is a MUN hosted every year by Smt. Sulochanadevi Singhania School. The delegation
-    part of ISMUN is open to every student of every school, yet the OC (Organising Committee) part is open to only students of Sulochanadevi
-    Singhania School. I was lucky enough to be a student of Sulochanadevi Singhania School to get an opportunity to be a member of the OC. </p>
-        
-    <p>At ISMUN 2K25, i was the youngest applicant (8th grader) to apply for a position at the tech team. I got accepted to the interview
-    round but couldn't make it to the main team. But at the ISMUN 2K26, I got through the interview round and got accepted to the main tech
-    team. This was a huge victory for me. </p>
-    
-    <p>In my interview round at ISMUN 2K26, I showed the team heads my porject on barcode logging. They were quite impressed about how much I knew
-    in the tech field given my age (the heads were 12th graders). A week after the interview round, I got an email from ISMUN saying that I got into
-    the team. I was extremely happy for getting into the team atleast. </p>
-    
-    <p>A few uneventful days after getting into the team, the heads contacted me and said that they liked my barcode logging and generating system and they
-    wanted to use my system at the ISMUN 2K26 main event for making sure that each participant of ISMUN got a single share of food. But my system was still
-    not perfect and wasn't ready for ISMUN. I spent weeks fixing and making the system better. Finally, about a week before the main event, the
-    heads told me that the system was perfect and they will start using it. </p>
-
-<section id="generator"><h2>The Barcode Generator</h2></section>
-    <p>First, I had to make unique barcodes for everyone in ISMUN. Over 600+ students participated in it alongside 20+ mentors. I created a Python Script
-    to generate unique barcodes for everyone based on an excel sheet. </p>
-
+<p><a href="projects.html">← Projects</a> · <a href="photos-videos.html?v=20261228b#ismun-media">Watch the award</a></p>
+<p>At ISMUN 2K26, our organising committee needed a way to check whether someone had already collected a meal. I built the barcode generator, the tool for late registrations and the scanner software. Together they supported more than 600 participants and logged over 4,000 scans across the event.</p>
+<nav class="jump" aria-label="Case study"><a href="#appender">Late entries</a><a href="#logger">Scanner code</a><a href="#benchmark">Test procedure</a><a href="#performance">Results</a></nav>
+<section id="ismun-story"><h2>My second interview</h2><p>I first applied to the International Singhania Model United Nations tech team in Grade 8. I got an interview but missed out on a place. When I applied again in 2026, I brought a working barcode logger. A week later, I was on the team.</p>
+<p>The team leads wanted to use the prototype for meals. I spent the next few weeks fixing it, and they approved it about a week before the event.</p></section>
+<section id="generator"><h2>One barcode per person</h2><p>I wrote a Python script to turn the registration spreadsheet into individual barcode cards. Once cards had been issued, their numbers had to stay the same.</p></section>
 <section id="appender" aria-labelledby="appender-title">
   <h2 id="appender-title">Adding more delegates without starting over</h2>
   <p>Once I had generated the original set of barcodes, another problem came up: there were extra JCC internal delegates to add. I didn't want to regenerate hundreds of cards just because a few more names had arrived. That could also create confusion if someone's barcode number changed.</p>
@@ -258,7 +243,7 @@ if __name__ == &quot;__main__&quot;:
   <p>This is the complete application source, with the production spreadsheet ID replaced by a configurable environment variable. To use it with your own event, set <span class="tt">SCANNER_SHEET_ID</span>, provide your own service-account JSON via <span class="tt">SCANNER_SA</span>, and create a matching participant registry. No delegate records or credentials are included.</p>
   <details class="source-disclosure">
     <summary>▸ View Python source — Barcode logger</summary>
-    <div class="source-toolbar"><span>barcode.py · Python 3</span><a href="barcode.py" download>Download .py ↗</a></div>
+    <div class="source-toolbar"><span>ismun_logger.py · Python 3</span><a href="ismun_logger.py" download>Download .py ↗</a></div>
     <pre><code class="language-python">#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 &quot;&quot;&quot;ISMUN barcode meal logger — local-first scans, Google-Sheet-as-truth board.
@@ -1825,10 +1810,10 @@ if __name__ == &quot;__main__&quot;:
   <p>First, it times the smallest operations: identifying a barcode, checking whether a meal has already been collected, committing a scan to SQLite, and counting scans still waiting to upload. It measures these with Python's high-resolution performance clock and reports the median, 90th percentile, 99th percentile, and worst observed time. The 99th percentile is particularly useful because a system can feel slow due to occasional delays even when its average is excellent.</p>
   <p>Then it makes the test harder. It grows the database and simulated spreadsheet, checks how long reconciliation holds shared locks, and puts multiple operations under concurrent load. When a graphical display is available, it also benchmarks the scrolling board, the actual scan-to-screen-update path, and UI responsiveness. Other phases simulate upload delays, server errors, disconnected operation, recovery, and longer-running event traffic.</p>
   <p>One subtle distinction is that the benchmark measures <em>perceived latency</em> separately from durable storage and cloud synchronization. Perceived latency ends when the scan result is painted on the screen; the SQLite commit and Google Sheets upload happen afterward. So a tiny time for the in-memory decision isn't the same as the time for a whole scan to be safely saved and synchronized.</p>
-  <p><strong>About the results:</strong> this page explains the benchmark methodology, not a new verified benchmark run. The source includes pass/warn/fail thresholds, but I haven't included a performance number here without an actual test report and the machine specifications. Any sub-millisecond or nanosecond result should specify exactly what operation it measures.</p>
+  <p>The <a href="#performance">October benchmark results</a> measure synthetic traffic. The 4,000-plus scans above come from the event itself.</p>
   <p class="meta">Python · perf_counter_ns · percentile latency · synthetic load · concurrency · failure simulation</p>
   <h3>How to reproduce the test</h3>
-  <p>Put both files in the same folder and run <span class="tt">python3 bench_barcode.py --barcode ./barcode.py --quick</span> for a shorter test. Use <span class="tt">--no-ui</span> on a machine without a graphical display or remove <span class="tt">--quick</span> for the full test. The benchmark uses temporary synthetic data rather than the real spreadsheet.</p>
+  <p>Save <a href="ismun_logger.py" download>ismun_logger.py</a> and <a href="bench_barcode.py" download>bench_barcode.py</a> in the same folder and run <span class="tt">python3 bench_barcode.py --barcode ./ismun_logger.py --quick</span> for a shorter test. Use <span class="tt">--no-ui</span> on a machine without a graphical display or remove <span class="tt">--quick</span> for the full test. The benchmark uses temporary synthetic data rather than the real spreadsheet.</p>
   <h3>Open source: benchmarking harness</h3>
   <details class="source-disclosure">
     <summary>▸ View Python source — Benchmarking harness</summary>
@@ -3711,7 +3696,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
 
 </main>
-<footer><a href="./?v=20261226a">Home</a><a href="#main">Back to top ↑</a></footer>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
 
 </body>
 </html>

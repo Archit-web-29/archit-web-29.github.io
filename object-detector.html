@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object Detector V4 · Archit Ranjan</title>
+<link rel="canonical" href="https://architranjan.me/object-detector.html">
+<script>
+(function(){
+  const root=document.documentElement;
+  const system=matchMedia("(prefers-color-scheme: dark)");
+  function apply(){
+    let saved;
+    try { saved=localStorage.getItem("archit-theme"); } catch {}
+    root.dataset.theme=saved==="dark"||saved==="light"?saved:system.matches?"dark":"light";
+  }
+  apply();
+  system.addEventListener("change",apply);
+  addEventListener("storage",apply);
+  addEventListener("pageshow",apply);
+})();
+</script>
+<link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
+</head>
+<body>
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+</button></div>
+<script>
+(function(){
+  const button=document.getElementById("theme"), root=document.documentElement;
+  function reflect(){button.setAttribute("aria-pressed",String(root.dataset.theme==="dark"))}
+  reflect();
+  new MutationObserver(reflect).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  button.addEventListener("click",function(){
+    root.classList.add("switching");
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try {localStorage.setItem("archit-theme",root.dataset.theme)} catch {}
+  });
+})();
+</script>
+<nav aria-label="Main"><a href="./?v=20261228b">Home</a>
+<a href="projects.html?v=20261228b" aria-current="page">Projects</a>
+<a href="research.html?v=20261228b">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
+</nav></header>
+<main id="main">
+<h1>Object Detector V4</h1>
+<p class="meta">Computer vision · <a href="https://github.com/Archit-web-29/Object-Detector-V3/blob/84d12e5fe96bc0f6453ae0605840f0a514e0c6f6/yolo_v4.py">V4 source</a> · <a href="https://github.com/Archit-web-29/Object-Detector-V3">Project repository</a></p>
+<p>When the label on a stationary object flickers, I want to know whether its score is hovering just below the cutoff. I built a webcam interface that lets me change that cutoff without restarting the camera.</p>
+<section id="threshold"><h2>Try the confidence threshold</h2>
+<p>These three scores are illustrative. Raise the threshold from 0.25 to 0.50 and watch which labels would stay on screen. This example runs without camera access.</p>
+<div class="experiment"><label for="cutoff">Minimum confidence <output id="score" for="cutoff">0.25</output></label>
+<input type="range" id="cutoff" min="5" max="95" step="5" value="25">
+<ul><li data-score="91">Bottle · 0.91 <span></span></li><li data-score="47">Book · 0.47 <span></span></li><li data-score="18">Cup · 0.18 <span></span></li></ul>
+<div role="status" id="count"></div></div>
+<script>
+const slider=document.querySelector('#cutoff');
+function renderScores(){
+ const value=Number(slider.value);
+ document.querySelector('#score').value=(value/100).toFixed(2);
+ let n=0;
+ for(const row of document.querySelectorAll('[data-score]')){
+  const show=Number(row.dataset.score)>=value;
+  row.dataset.pass=show?'yes':'no';
+  row.querySelector('span').textContent=show?'Shown':'Hidden';
+  if(show)n++;
+ }
+ document.querySelector('#count').textContent=n+' of 3 labels visible';
+}
+slider.addEventListener('input',renderScores);renderScores();
+</script></section>
+<section><h2>What I built</h2><p>I used a pretrained Ultralytics YOLOE model for predictions. My Python app captures frames with OpenCV, draws boxes and segmentation masks, and lets me switch cameras, record clips and monitor frame rate. The plus and minus keys change the threshold in steps of 0.05.</p></section>
+<section><h2>Run the webcam app</h2><p>Save the linked script as <code>yolo_v4.py</code>. In a Python environment with webcam access, run the following. The first run may download model weights.</p>
+<pre>python3 -m pip install ultralytics opencv-python numpy
+python3 yolo_v4.py --masks --conf 0.25</pre>
+<p>Keep the scene fixed and compare labels at 0.25 and 0.50. Press M to toggle masks, F for statistics and Q to quit. Raising the threshold can hide correct detections too. Measuring accuracy would require labelled frames, and the camera’s requested 30 FPS says nothing about inference speed.</p></section>
+</main>
+<footer><a href="./?v=20261228b">Home</a><a href="#main">Back to top ↑</a></footer>
+
+</body>
+</html>

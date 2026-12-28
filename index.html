@@ -21,10 +21,10 @@
 })();
 </script>
 <link rel="preload" href="fonts/paper-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=20261226b">
+<link rel="stylesheet" href="portfolio.css?v=20261228b">
 </head>
 <body class="home">
-<header><div class="mast"><a class="brand" href="./?v=20261226a">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+<header><div class="mast"><a class="brand" href="./?v=20261228b">Archit Ranjan</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
 </button></div>
 <script>
@@ -40,24 +40,31 @@
   });
 })();
 </script>
-<nav aria-label="Main"><a href="./?v=20261226a" aria-current="page">Home</a>
-<a href="achievements.html?v=20261226a">Achievements</a>
-<a href="photos-videos.html?v=20261226a">Photos &amp; Videos</a>
+<nav aria-label="Main"><a href="./?v=20261228b" aria-current="page">Home</a>
+<a href="projects.html?v=20261228b">Projects</a>
+<a href="research.html?v=20261228b">Research</a>
+<a href="achievements.html?v=20261228b">Achievements</a>
+<a href="photos-videos.html?v=20261228b">Photos &amp; Videos</a>
 </nav></header>
 <main id="main">
-<h1>Abstract</h1>
-<div class="abstract">
-<p>I’m Archit, a 14-year-old student from India. I try to build cool things. I make apps with large language models (LLM's), compete on Kaggle and in computing olympiads, and explore cybersecurity.</p>
-<p>Lately I’ve been learning C++ for the Indian Computing Olympiad. </p>
-<p>I also make games in Unity and Unreal Engine. Unity is my favourite. When I’m not building something, I usually play games like Fortnite, GTA VI, Phasmophobia, etc. </p>
-</div>
+<h1>About me</h1>
+<div class="abstract"><p>I’m Archit, a student from India. I build software for school events and robots, and I compete in programming olympiads. My Python solution to a USACO problem timed out, so I rewrote it in C++17. Now I’m learning to spot those limits before I submit.</p>
+<p>In Grade 8, I interviewed for my school’s Model UN tech team and didn’t get in. A year later I brought a barcode logger to the interview. That became the system we used at meal times.</p>
+<p>Outside programming, I play for Evolution United Football Club’s first team. I also try to predict football scores by combining a Python model with my own picks.</p></div>
+<h2 class="label">Selected projects</h2>
+<ul class="selected">
+<li><a href="ismun-barcodes.html">ISMUN meal check-in</a> · Over 4,000 scans for more than 600 participants.</li>
+<li><a href="redformula.html">RedFormula</a> · Steering a car with two rear motors and a gyro.</li>
+<li><a href="object-detector.html">Object Detector V4</a> · <a href="object-detector.html#threshold">Try the confidence slider</a> to see which labels stay visible.</li>
+</ul>
+<p><a href="archive.html">Project archive</a> · <a href="research.html">My research on how AI handles uncertainty</a></p>
 <section id="contact"><h2>Contact</h2><div><p>For project enquiries, email me at <a href="mailto:archit@architranjan.me">archit@architranjan.me</a>.</p><p>Personal email · <a href="mailto:architranjan29@gmail.com">architranjan29@gmail.com</a></p><p><a href="https://github.com/Archit-web-29">GitHub</a> · <a href="https://www.kaggle.com/architranjan29">Kaggle</a></p></div></section>
 </main>
 
 <script>function followOldLink(){
-  const pages = {"#photos-videos":"photos-videos","#projects":"achievements","#current-work":"achievements","#research":"achievements","#olympiads":"achievements","#other":"achievements","#sports":"achievements","#kaggle":"achievements"};
+  const pages = {"#photos-videos":"photos-videos","#projects":"projects","#current-work":"projects","#research":"research","#olympiads":"achievements","#other":"achievements","#sports":"achievements","#kaggle":"achievements"};
   const page = pages[location.hash];
-  if(page) location.replace(page+".html?v=20261226a"+location.hash);
+  if(page) location.replace(page+".html?v=20261228b"+location.hash);
 }
 followOldLink();
 addEventListener("hashchange",followOldLink);</script>
