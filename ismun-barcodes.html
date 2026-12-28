@@ -49,8 +49,20 @@
 <main id="main">
 <h1>ISMUN barcode system</h1>
 <p><a href="projects.html">← Projects</a> · <a href="photos-videos.html?v=20261228b#ismun-media">Watch the award</a></p>
-<p>At ISMUN 2K26, our organising committee needed a way to check whether someone had already collected a meal. I built the barcode generator, the tool for late registrations and the scanner software. Together they supported more than 600 participants and logged over 4,000 scans across the event.</p>
+<p>At ISMUN 2K26, our organising committee needed a way to check whether someone had already collected a meal. I built the barcode generator, the tool for late registrations and the scanner software. Over three days, the scanner recorded <strong>5,362 scans across 616 participant IDs</strong>.</p>
 <nav class="jump" aria-label="Case study"><a href="#appender">Late entries</a><a href="#logger">Scanner code</a><a href="#benchmark">Test procedure</a><a href="#performance">Results</a></nav>
+<section id="event-log"><h2>What the meal log recorded</h2>
+<p>The scanner marked 4,791 scans as collected. On another 571 scans, it flagged that the ID already had a record for that meal. Someone could scan the same card more than once, so those flags don’t tell us how many extra meals the team prevented.</p>
+<div class="table-wrap"><table>
+<caption>ISMUN 2K26 meal check-ins by event day, from the organising team’s Google Sheets scan log.</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Collected</th><th scope="col">Repeat flags</th><th scope="col">Scans</th></tr></thead>
+<tbody>
+<tr><th scope="row">30 July</th><td>2,091</td><td>241</td><td>2,332</td></tr>
+<tr><th scope="row">31 July</th><td>1,571</td><td>171</td><td>1,742</td></tr>
+<tr><th scope="row">1 August</th><td>1,129</td><td>159</td><td>1,288</td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th><td>4,791</td><td>571</td><td>5,362</td></tr></tfoot>
+</table></div>
+<p class="note">I counted each scan ID once from 30 July through 1 August 2026, excluding 28 duplicate rows and two later entries. I counted participant IDs separately across all three days. Only aggregate counts are shown.</p></section>
 <section id="ismun-story"><h2>My second interview</h2><p>I first applied to the International Singhania Model United Nations tech team in Grade 8. I got an interview but missed out on a place. When I applied again in 2026, I brought a working barcode logger. A week later, I was on the team.</p>
 <p>The team leads wanted to use the prototype for meals. I spent the next few weeks fixing it, and they approved it about a week before the event.</p></section>
 <section id="generator"><h2>One barcode per person</h2><p>I wrote a Python script to turn the registration spreadsheet into individual barcode cards. Once cards had been issued, their numbers had to stay the same.</p></section>
@@ -1810,7 +1822,7 @@ if __name__ == &quot;__main__&quot;:
   <p>First, it times the smallest operations: identifying a barcode, checking whether a meal has already been collected, committing a scan to SQLite, and counting scans still waiting to upload. It measures these with Python's high-resolution performance clock and reports the median, 90th percentile, 99th percentile, and worst observed time. The 99th percentile is particularly useful because a system can feel slow due to occasional delays even when its average is excellent.</p>
   <p>Then it makes the test harder. It grows the database and simulated spreadsheet, checks how long reconciliation holds shared locks, and puts multiple operations under concurrent load. When a graphical display is available, it also benchmarks the scrolling board, the actual scan-to-screen-update path, and UI responsiveness. Other phases simulate upload delays, server errors, disconnected operation, recovery, and longer-running event traffic.</p>
   <p>One subtle distinction is that the benchmark measures <em>perceived latency</em> separately from durable storage and cloud synchronization. Perceived latency ends when the scan result is painted on the screen; the SQLite commit and Google Sheets upload happen afterward. So a tiny time for the in-memory decision isn't the same as the time for a whole scan to be safely saved and synchronized.</p>
-  <p>The <a href="#performance">October benchmark results</a> measure synthetic traffic. The 4,000-plus scans above come from the event itself.</p>
+  <p>The <a href="#performance">October benchmark results</a> measure synthetic traffic. The <a href="#event-log">5,362 scans in the meal log</a> come from the event itself.</p>
   <p class="meta">Python · perf_counter_ns · percentile latency · synthetic load · concurrency · failure simulation</p>
   <h3>How to reproduce the test</h3>
   <p>Save <a href="ismun_logger.py" download>ismun_logger.py</a> and <a href="bench_barcode.py" download>bench_barcode.py</a> in the same folder and run <span class="tt">python3 bench_barcode.py --barcode ./ismun_logger.py --quick</span> for a shorter test. Use <span class="tt">--no-ui</span> on a machine without a graphical display or remove <span class="tt">--quick</span> for the full test. The benchmark uses temporary synthetic data rather than the real spreadsheet.</p>
